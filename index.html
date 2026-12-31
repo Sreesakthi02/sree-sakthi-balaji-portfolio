@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sree Sakthi Balaji | AI & Data Science</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+<style>
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-mid: #5DCAA5;
+    --teal-dark: #085041;
+    --purple: #534AB7;
+    --purple-light: #EEEDFE;
+    --ink: #141414;
+    --ink2: #3a3a3a;
+    --muted: #6b7280;
+    --surface: #f9fafb;
+    --border: #e5e7eb;
+    --white: #ffffff;
+    --mono: 'Space Mono', monospace;
+    --sans: 'Space Grotesk', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--sans); color: var(--ink); background: var(--white); line-height: 1.6; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1rem 2.5rem;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: var(--mono); font-size: 1rem; color: var(--teal);
+    text-decoration: none; letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--ink2); font-size: 0.9rem; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white; padding: 0.45rem 1.1rem;
+    border-radius: 6px; text-decoration: none; font-size: 0.85rem; font-weight: 600;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--ink); }
+  .mobile-menu { display: none; flex-direction: column; gap: 1rem; padding: 1rem 2.5rem 1.5rem; background: white; border-bottom: 1px solid var(--border); }
+  .mobile-menu a { text-decoration: none; color: var(--ink2); font-size: 1rem; font-weight: 500; }
+  .mobile-menu.open { display: flex; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 7rem 2.5rem 4rem;
+    max-width: 1100px; margin: 0 auto;
+    gap: 3rem;
+  }
+  .hero-text { flex: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--teal-light); color: var(--teal-dark);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em;
+    padding: 0.3rem 0.85rem; border-radius: 100px;
+    margin-bottom: 1.5rem; text-transform: uppercase;
+  }
+  .hero-badge span { width: 7px; height: 7px; background: var(--teal); border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+  .hero h1 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    font-weight: 700; line-height: 1.1; letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+  }
+  .hero h1 .name-teal { color: var(--teal); }
+  .hero-role {
+    font-family: var(--mono); font-size: 1rem; color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+  .hero-role span { color: var(--purple); }
+  .hero p {
+    font-size: 1.05rem; color: var(--ink2); max-width: 520px;
+    margin-bottom: 2rem; line-height: 1.75;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white;
+    padding: 0.75rem 1.6rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .btn-outline {
+    border: 1.5px solid var(--border); color: var(--ink2);
+    padding: 0.75rem 1.6rem; border-radius: 8px;
+    text-decoration: none; font-weight: 600; font-size: 0.95rem;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { border-color: var(--teal); color: var(--teal); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid var(--border);
+  }
+  .stat { text-align: left; }
+  .stat-num { font-size: 1.6rem; font-weight: 700; color: var(--ink); font-family: var(--mono); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+  .hero-visual {
+    flex: 0 0 320px;
+    display: flex; flex-direction: column; gap: 1rem;
+  }
+  .card-float {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.25rem 1.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  }
+  .card-float .cf-label { font-size: 0.72rem; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+  .cert-row { display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0; }
+  .cert-row:not(:last-child) { border-bottom: 1px solid var(--border); }
+  .cert-icon { width: 32px; height: 32px; border-radius: 8px; background: var(--teal-light); display: flex; align-items: center; justify-content: center; color: var(--teal); font-size: 0.85rem; flex-shrink: 0; }
+  .cert-info { flex: 1; }
+  .cert-info p { font-size: 0.82rem; font-weight: 600; color: var(--ink); line-height: 1.2; }
+  .cert-info span { font-size: 0.72rem; color: var(--muted); }
+  .cert-score { font-family: var(--mono); font-size: 0.85rem; font-weight: 700; color: var(--teal); }
+  .skills-cloud { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.3rem 0.7rem;
+    font-size: 0.78rem; font-weight: 500; color: var(--ink2);
+    transition: all 0.2s;
+  }
+  .skill-tag:hover { background: var(--teal-light); border-color: var(--teal-mid); color: var(--teal-dark); }
+  .skill-tag.highlight { background: var(--teal-light); border-color: var(--teal-mid); color: var(--teal-dark); }
+
+  /* SECTION COMMONS */
+  section { padding: 5rem 2.5rem; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.1em;
+    color: var(--teal); text-transform: uppercase; margin-bottom: 0.75rem;
+  }
+  .section-title { font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 700; letter-spacing: -0.025em; margin-bottom: 0.5rem; }
+  .section-sub { color: var(--muted); font-size: 1rem; margin-bottom: 3rem; max-width: 560px; }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .about-content p { color: var(--ink2); line-height: 1.8; font-size: 0.97rem; margin-bottom: 1rem; }
+  .about-sidebar { display: flex; flex-direction: column; gap: 1.25rem; }
+  .info-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.25rem;
+  }
+  .info-card h4 { font-size: 0.82rem; font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .edu-item { padding-bottom: 0.85rem; margin-bottom: 0.85rem; border-bottom: 1px solid var(--border); }
+  .edu-item:last-child { border: none; padding: 0; margin: 0; }
+  .edu-item h5 { font-size: 0.88rem; font-weight: 600; color: var(--ink); }
+  .edu-item p { font-size: 0.78rem; color: var(--muted); }
+  .edu-item .grade { font-family: var(--mono); font-size: 0.78rem; color: var(--teal); font-weight: 700; }
+  .lang-row { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+  .lang-pill { background: white; border: 1px solid var(--border); border-radius: 20px; padding: 0.25rem 0.75rem; font-size: 0.8rem; color: var(--ink2); }
+
+  /* PROJECTS */
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    border: 1px solid var(--border); border-radius: 16px;
+    padding: 1.75rem; background: white; transition: all 0.25s;
+    display: flex; flex-direction: column; gap: 1rem;
+    position: relative; overflow: hidden;
+  }
+  .project-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--purple));
+    opacity: 0; transition: opacity 0.25s;
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,0.09); }
+  .project-card:hover::before { opacity: 1; }
+  .project-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: var(--teal-light); color: var(--teal);
+    display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+  }
+  .project-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+  .project-card p { font-size: 0.88rem; color: var(--ink2); line-height: 1.7; flex: 1; }
+  .project-meta { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+  .tech-tag {
+    background: var(--purple-light); color: var(--purple);
+    font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.6rem;
+    border-radius: 4px; font-family: var(--mono);
+  }
+  .project-stat {
+    font-family: var(--mono); font-size: 0.8rem; color: var(--teal);
+    font-weight: 700; margin-top: 0.25rem;
+  }
+
+  /* SKILLS SECTION */
+  .skills-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+  .skill-group {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .skill-group h4 {
+    font-size: 0.8rem; font-family: var(--mono); color: var(--muted);
+    text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 1.1rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .skill-group h4 i { color: var(--teal); }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-chip {
+    background: white; border: 1px solid var(--border);
+    border-radius: 6px; padding: 0.3rem 0.7rem;
+    font-size: 0.8rem; color: var(--ink2); font-weight: 500;
+  }
+
+  /* CERTIFICATIONS */
+  .certs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+  .cert-card {
+    border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem 1.5rem; background: white;
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .cert-badge {
+    width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+  }
+  .cert-badge.teal { background: var(--teal-light); color: var(--teal); }
+  .cert-badge.purple { background: var(--purple-light); color: var(--purple); }
+  .cert-body h4 { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 0.2rem; }
+  .cert-body p { font-size: 0.78rem; color: var(--muted); }
+  .cert-body .score-tag { display: inline-block; margin-top: 0.5rem; background: var(--teal-light); color: var(--teal-dark); font-family: var(--mono); font-size: 0.72rem; font-weight: 700; padding: 0.15rem 0.55rem; border-radius: 4px; }
+
+  /* LOOKING FOR */
+  .looking-for {
+    background: var(--ink); border-radius: 20px; padding: 3rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap;
+  }
+  .lf-text h2 { font-size: 1.6rem; font-weight: 700; color: white; margin-bottom: 0.5rem; }
+  .lf-text p { color: rgba(255,255,255,0.6); font-size: 0.95rem; max-width: 460px; }
+  .lf-badges { display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+  .lf-badge {
+    border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.85);
+    padding: 0.45rem 1rem; border-radius: 8px; font-size: 0.85rem; font-weight: 500;
+  }
+  .lf-badge.active { background: var(--teal); border-color: var(--teal); color: white; }
+  .lf-cta { display: flex; flex-direction: column; gap: 0.75rem; align-items: flex-start; }
+  .lf-cta a {
+    background: white; color: var(--ink); padding: 0.75rem 1.75rem;
+    border-radius: 8px; font-weight: 700; text-decoration: none; font-size: 0.95rem;
+    transition: all 0.2s; white-space: nowrap;
+  }
+  .lf-cta a:hover { background: var(--teal); color: white; }
+  .lf-cta .lf-note { font-size: 0.78rem; color: rgba(255,255,255,0.4); }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .contact-info p { color: var(--ink2); line-height: 1.8; margin-bottom: 2rem; }
+  .contact-links { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-link {
+    display: flex; align-items: center; gap: 1rem;
+    text-decoration: none; color: var(--ink2); padding: 1rem 1.25rem;
+    border: 1px solid var(--border); border-radius: 10px; transition: all 0.2s;
+  }
+  .contact-link:hover { border-color: var(--teal); background: var(--teal-light); color: var(--teal-dark); }
+  .contact-link i { font-size: 1.1rem; color: var(--teal); width: 20px; text-align: center; }
+  .contact-link .cl-info { display: flex; flex-direction: column; }
+  .contact-link .cl-label { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-family: var(--mono); }
+  .contact-link .cl-val { font-size: 0.9rem; font-weight: 600; }
+  .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+  .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+  .form-group label { font-size: 0.82rem; font-weight: 600; color: var(--ink2); }
+  .form-group input, .form-group textarea {
+    border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.75rem 1rem; font-family: var(--sans); font-size: 0.9rem; color: var(--ink);
+    background: var(--surface); outline: none; transition: border 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--teal); background: white; }
+  .form-group textarea { resize: vertical; min-height: 120px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    background: var(--teal); color: white; border: none; cursor: pointer;
+    padding: 0.85rem 1.5rem; border-radius: 8px; font-family: var(--sans);
+    font-size: 0.95rem; font-weight: 600; transition: all 0.2s;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .submit-btn:hover { background: var(--teal-dark); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 2rem 2.5rem;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 1100px; margin: 0 auto; flex-wrap: wrap; gap: 1rem;
+  }
+  footer p { font-size: 0.82rem; color: var(--muted); }
+  .social-links { display: flex; gap: 1rem; }
+  .social-links a {
+    width: 36px; height: 36px; border-radius: 8px; background: var(--surface);
+    border: 1px solid var(--border); display: flex; align-items: center; justify-content: center;
+    color: var(--ink2); text-decoration: none; transition: all 0.2s;
+  }
+  .social-links a:hover { background: var(--teal-light); color: var(--teal); border-color: var(--teal-mid); }
+
+  /* RESPONSIVE */
+  @media(max-width: 768px) {
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .hero { flex-direction: column; padding-top: 6rem; text-align: left; }
+    .hero-visual { flex: none; width: 100%; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 1.5rem; }
+    .looking-for { flex-direction: column; padding: 2rem; }
+    section { padding: 3.5rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+    footer { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SSB.dev</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#certifications">Certs</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:sreesakthi838@gmail.com" class="nav-cta">Hire Me</a>
+  <button class="hamburger" onclick="document.querySelector('.mobile-menu').classList.toggle('open')" aria-label="Menu">
+    <i class="fas fa-bars"></i>
+  </button>
+</nav>
+<div class="mobile-menu">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#certifications">Certifications</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span> Open to Internship & Full-time Roles</div>
+    <h1>Sree Sakthi <span class="name-teal">Balaji</span></h1>
+    <div class="hero-role">
+      AI & Data Science &nbsp;·&nbsp; <span>GenAI Developer</span> &nbsp;·&nbsp; ML Engineer
+    </div>
+    <p>
+      B.E. AI & DS undergraduate at SREC (2028), building agentic systems, WebGIS tools, and smart IoT applications. Snowflake SnowPro certified. Based in Coimbatore — open to remote and relocation.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary"><i class="fas fa-rocket"></i> View Projects</a>
+      <a href="#contact" class="btn-outline"><i class="fas fa-paper-plane"></i> Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">3+</div><div class="stat-label">AI / IoT Projects</div></div>
+      <div class="stat"><div class="stat-num">87.5%</div><div class="stat-label">SnowPro Score</div></div>
+      <div class="stat"><div class="stat-num">~7.9</div><div class="stat-label">Sem 3 CGPA</div></div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="card-float">
+      <div class="cf-label">Certifications</div>
+      <div class="cert-row">
+        <div class="cert-icon"><i class="fas fa-snowflake"></i></div>
+        <div class="cert-info"><p>Snowflake SnowPro Associate</p><span>Nov 2025</span></div>
+        <div class="cert-score">87.5%</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon"><i class="fas fa-comments"></i></div>
+        <div class="cert-info"><p>Cambridge Linguaskill Business</p><span>Nov 2025</span></div>
+        <div class="cert-score">86.7%</div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-icon"><i class="fas fa-shield-alt"></i></div>
+        <div class="cert-info"><p>CyberSecurity Fundamentals</p><span>IBM · Mar 2026</span></div>
+      </div>
+    </div>
+    <div class="card-float">
+      <div class="cf-label">Tech Stack</div>
+      <div class="skills-cloud">
+        <span class="skill-tag highlight">LangChain</span>
+        <span class="skill-tag highlight">GenAI</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">ML</span>
+        <span class="skill-tag">Snowflake</span>
+        <span class="skill-tag">GIS</span>
+        <span class="skill-tag">IoT</span>
+        <span class="skill-tag">scikit-learn</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">MongoDB</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">About</div>
+    <h2 class="section-title">Who I Am</h2>
+    <p class="section-sub">2nd-year AI & DS student passionate about building real-world AI systems.</p>
+    <div class="about-grid">
+      <div class="about-content">
+        <p>
+          I'm Sree Sakthi Balaji, a B.E. Artificial Intelligence and Data Science student at Sri Ramakrishna Engineering College (graduating 2028). I'm deeply interested in Generative AI, agentic systems, and the intersection of spatial data and AI.
+        </p>
+        <p>
+          My work spans NLP-powered job locators, WebGIS platforms integrated with LLMs, and IoT-based smart traffic systems. I don't just study AI — I build with it. Currently developing <strong>AutoHire</strong>, an agentic AI job vacancy locator that reduces manual search time by ~65%.
+        </p>
+        <p>
+          I'm actively looking for <strong>internship</strong> as well as <strong>entry-level full-time</strong> opportunities in AI/ML Engineering, Data Analysis, and GenAI development. Open to remote and on-site roles across India.
+        </p>
+        <div style="margin-top:1.5rem; display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a href="mailto:sreesakthi838@gmail.com" class="btn-primary" style="font-size:0.88rem; padding:0.6rem 1.2rem;"><i class="fas fa-envelope"></i> Email Me</a>
+          <a href="https://linkedin.com/in/sreesakthibalaji" target="_blank" class="btn-outline" style="font-size:0.88rem; padding:0.6rem 1.2rem;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+          <a href="https://github.com/sreesakthibalaji" target="_blank" class="btn-outline" style="font-size:0.88rem; padding:0.6rem 1.2rem;"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+      </div>
+      <div class="about-sidebar">
+        <div class="info-card">
+          <h4>Education</h4>
+          <div class="edu-item">
+            <h5>Sri Ramakrishna Engineering College</h5>
+            <p>B.E. Artificial Intelligence & Data Science</p>
+            <p>Sept 2024 – 2028</p>
+            <span class="grade">CGPA: 7.33 | Sem 3: 7.9</span>
+          </div>
+          <div class="edu-item">
+            <h5>National Model Matric HSS</h5>
+            <p>Higher Secondary Certificate (HSC)</p>
+            <span class="grade">71.83% · Mar 2024</span>
+          </div>
+          <div class="edu-item">
+            <h5>G D Matric HSS</h5>
+            <p>Secondary School Leaving Certificate (SSLC)</p>
+            <span class="grade">76.2% · May 2022</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <h4>Languages</h4>
+          <div class="lang-row">
+            <span class="lang-pill">🇬🇧 English (Fluent)</span>
+            <span class="lang-pill">🇮🇳 Tamil (Native)</span>
+            <span class="lang-pill">🇮🇳 Hindi (Basic)</span>
+          </div>
+        </div>
+        <div class="info-card">
+          <h4>Looking For</h4>
+          <div class="lang-row">
+            <span class="lang-pill" style="background:var(--teal-light);border-color:var(--teal-mid);color:var(--teal-dark);font-weight:600;">🎯 Internships</span>
+            <span class="lang-pill" style="background:var(--purple-light);border-color:#AFA9EC;color:var(--purple);font-weight:600;">💼 Full-time Jobs</span>
+            <span class="lang-pill">📍 Remote / On-site</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Projects</div>
+    <h2 class="section-title">What I've Built</h2>
+    <p class="section-sub">Hands-on projects across Generative AI, NLP, IoT, and spatial data.</p>
+    <div class="projects-grid">
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-map"></i></div>
+        <h3>Generative AI-Powered Forest Rights Atlas & WebGIS</h3>
+        <p>Integrated Generative AI with WebGIS to analyze 500+ forest rights records. AI-driven compliance reports and land-use conflict classification.</p>
+        <div class="project-meta">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">LangChain</span>
+          <span class="tech-tag">Hugging Face</span>
+          <span class="tech-tag">GIS</span>
+          <span class="tech-tag">GenAI</span>
+        </div>
+        <div class="project-stat">~85% land-use conflict classification accuracy</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-briefcase"></i></div>
+        <h3>AutoHire – Agentic AI Job Vacancy Locator</h3>
+        <p>Processes 200+ job listings per query via NLP semantic ranking. Automated multi-source filtering and skill-gap analysis to save manual effort.</p>
+        <div class="project-meta">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">NLP</span>
+          <span class="tech-tag">ML</span>
+          <span class="tech-tag">scikit-learn</span>
+        </div>
+        <div class="project-stat">~65% reduction in manual search time</div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-traffic-light"></i></div>
+        <h3>AI & IoT-Based Smart Traffic Control System</h3>
+        <p>Adaptive ML signal control across 4-way intersections with 100% emergency vehicle priority routing via Raspberry Pi and IoT sensors.</p>
+        <div class="project-meta">
+          <span class="tech-tag">Python</span>
+          <span class="tech-tag">IoT</span>
+          <span class="tech-tag">ML</span>
+          <span class="tech-tag">Raspberry Pi</span>
+        </div>
+        <div class="project-stat">~30% simulated reduction in average wait time</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">Technical Toolkit</h2>
+    <p class="section-sub">Languages, frameworks, tools, and platforms I work with.</p>
+    <div class="skills-grid-2">
+      <div class="skill-group">
+        <h4><i class="fas fa-brain"></i> AI & Machine Learning</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Machine Learning</span>
+          <span class="skill-chip">Generative AI</span>
+          <span class="skill-chip">NLP</span>
+          <span class="skill-chip">LangChain</span>
+          <span class="skill-chip">Hugging Face</span>
+          <span class="skill-chip">scikit-learn</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4><i class="fas fa-code"></i> Languages</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Python</span>
+          <span class="skill-chip">C</span>
+          <span class="skill-chip">SQL</span>
+          <span class="skill-chip">HTML</span>
+          <span class="skill-chip">CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4><i class="fas fa-chart-line"></i> Data Science</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Pandas</span>
+          <span class="skill-chip">NumPy</span>
+          <span class="skill-chip">Data Visualization</span>
+          <span class="skill-chip">Data Analysis</span>
+          <span class="skill-chip">MATLAB</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4><i class="fas fa-database"></i> Cloud & Databases</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Snowflake</span>
+          <span class="skill-chip">MongoDB</span>
+          <span class="skill-chip">SQL</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4><i class="fas fa-tools"></i> Tools & Platforms</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Jupyter</span>
+          <span class="skill-chip">Google Colab</span>
+          <span class="skill-chip">IntelliJ IDEA</span>
+          <span class="skill-chip">Eclipse IDE</span>
+          <span class="skill-chip">Raspberry Pi</span>
+          <span class="skill-chip">GIS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h4><i class="fas fa-users"></i> Leadership & Soft Skills</h4>
+        <div class="skill-list">
+          <span class="skill-chip">Community Outreach</span>
+          <span class="skill-chip">Event Organization</span>
+          <span class="skill-chip">Public Speaking</span>
+          <span class="skill-chip">Team Coordination</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-label">Certifications & Achievements</div>
+    <h2 class="section-title">Credentials</h2>
+    <p class="section-sub">Industry-recognized certifications and academic achievements.</p>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-badge teal"><i class="fas fa-snowflake"></i></div>
+        <div class="cert-body">
+          <h4>Snowflake SnowPro Associate</h4>
+          <p>Credential ID: S120508-251105-SOL25 · Nov 2025</p>
+          <span class="score-tag">87.5%</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge purple"><i class="fas fa-comments"></i></div>
+        <div class="cert-body">
+          <h4>Cambridge Linguaskill Business</h4>
+          <p>Speaking Module · Nov 2025</p>
+          <span class="score-tag">86.7%</span>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge teal"><i class="fas fa-shield-alt"></i></div>
+        <div class="cert-body">
+          <h4>CyberSecurity Fundamentals</h4>
+          <p>IBM SkillBuild · Mar 2026</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge purple"><i class="fas fa-chart-line"></i></div>
+        <div class="cert-body">
+          <h4>Regression with Deep Learning</h4>
+          <p>MathWorks</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge teal"><i class="fab fa-python"></i></div>
+        <div class="cert-body">
+          <h4>Python Certification</h4>
+          <p>Infosys</p>
+        </div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-badge purple"><i class="fas fa-trophy"></i></div>
+        <div class="cert-body">
+          <h4>STATATHON 2025</h4>
+          <p>Organized by MoSPI, AICTE & MIC</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POSITIONS OF RESPONSIBILITY -->
+<section style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">Leadership</div>
+    <h2 class="section-title">Positions of Responsibility</h2>
+    <p class="section-sub">Community service and technical leadership roles.</p>
+    <div class="projects-grid">
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-hands-helping"></i></div>
+        <h3>NSS Volunteer</h3>
+        <p>Organized 5+ community outreach drives reaching 200+ beneficiaries. Led grassroots social impact initiatives on campus and beyond.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-road"></i></div>
+        <h3>Executive Member — YUVA Road Safety Club</h3>
+        <p>Conducted 3 road safety awareness workshops for 150+ students, promoting safe practices and civic responsibility.</p>
+      </div>
+      <div class="project-card">
+        <div class="project-icon"><i class="fas fa-microchip"></i></div>
+        <h3>ISTE Member</h3>
+        <p>Co-organized 4 technical seminars with 100+ participants, bridging academic knowledge with industry exposure.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOOKING FOR -->
+<section>
+  <div class="section-inner">
+    <div class="looking-for">
+      <div class="lf-text">
+        <h2>Open to Opportunities</h2>
+        <p>I'm actively seeking internships and entry-level roles in AI/ML, Data Analysis, and GenAI development. Ready to contribute, learn, and grow.</p>
+        <div class="lf-badges">
+          <span class="lf-badge active">🎯 Internship</span>
+          <span class="lf-badge active">💼 Full-time</span>
+          <span class="lf-badge">AI/ML Engineer</span>
+          <span class="lf-badge">Data Analyst</span>
+          <span class="lf-badge">GenAI Developer</span>
+          <span class="lf-badge">Remote / On-site</span>
+        </div>
+      </div>
+      <div class="lf-cta">
+        <a href="mailto:sreesakthi838@gmail.com"><i class="fas fa-envelope"></i> Email Me</a>
+        <a href="https://linkedin.com/in/sreesakthibalaji" target="_blank" style="background: #0077b5; color: white;"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <span class="lf-note">Based in Coimbatore · Open to relocation & remote</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background: var(--surface);">
+  <div class="section-inner">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Talk</h2>
+    <p class="section-sub">Whether it's an internship, job, collaboration, or just a chat — reach out!</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p>I'm actively looking for opportunities in AI/ML, Data Science, and GenAI domains. If you're hiring, mentoring, or building something interesting, I'd love to connect.</p>
+        <div class="contact-links">
+          <a href="mailto:sreesakthi838@gmail.com" class="contact-link">
+            <i class="fas fa-envelope"></i>
+            <div class="cl-info"><span class="cl-label">Email</span><span class="cl-val">sreesakthi838@gmail.com</span></div>
+          </a>
+          <a href="tel:+918300317040" class="contact-link">
+            <i class="fas fa-phone"></i>
+            <div class="cl-info"><span class="cl-label">Phone</span><span class="cl-val">+91 83003 17040</span></div>
+          </a>
+          <a href="https://linkedin.com/in/sreesakthibalaji" target="_blank" class="contact-link">
+            <i class="fab fa-linkedin"></i>
+            <div class="cl-info"><span class="cl-label">LinkedIn</span><span class="cl-val">sreesakthibalaji</span></div>
+          </a>
+          <a href="https://github.com/sreesakthibalaji" target="_blank" class="contact-link">
+            <i class="fab fa-github"></i>
+            <div class="cl-info"><span class="cl-label">GitHub</span><span class="cl-val">sreesakthibalaji</span></div>
+          </a>
+          <a href="https://wa.me/918300317040" target="_blank" class="contact-link">
+            <i class="fab fa-whatsapp"></i>
+            <div class="cl-info"><span class="cl-label">WhatsApp</span><span class="cl-val">+91 83003 17040</span></div>
+          </a>
+        </div>
+      </div>
+      <div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Your Name</label>
+              <input type="text" id="cf-name" placeholder="e.g. Priya S." required/>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" id="cf-email" placeholder="you@company.com" required/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Subject</label>
+            <input type="text" id="cf-subject" placeholder="Internship Opportunity / Collaboration" required/>
+          </div>
+          <div class="form-group">
+            <label>Message</label>
+            <textarea id="cf-msg" placeholder="Tell me a bit about the role or what you have in mind..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn"><i class="fab fa-whatsapp"></i> Send via WhatsApp</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Sree Sakthi Balaji · Built for opportunities</p>
+  <div class="social-links">
+    <a href="mailto:sreesakthi838@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+    <a href="https://linkedin.com/in/sreesakthibalaji" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    <a href="https://github.com/sreesakthibalaji" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+    <a href="https://wa.me/918300317040" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('contactForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value;
+    const email = document.getElementById('cf-email').value;
+    const subject = document.getElementById('cf-subject').value;
+    const msg = document.getElementById('cf-msg').value;
+    const num = '918300317040';
+    const text = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nSubject: ${subject}\nMessage: ${msg}`);
+    window.open(`https://wa.me/${num}?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
